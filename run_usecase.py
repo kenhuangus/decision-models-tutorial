@@ -23,6 +23,14 @@ import os
 import sys
 import time
 
+# The harness prints Unicode box/bars (·, █, ✓, ⚠). On Windows consoles that
+# default to cp1252 this raises UnicodeEncodeError, so force UTF-8 output.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
+
 USE_CASES = {
     1: {
         "title": "Use Case 1 · AI Agent Tool Selection & Routing",
